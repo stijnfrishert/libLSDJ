@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
-#include <catch2/catch.hpp>
+#include <catch2/catch_all.hpp>
 #include <cstring>
 
 #include "file.hpp"
@@ -104,7 +104,7 @@ SCENARIO( "Saves", "[sav]" )
                 name.fill('\0');
                 strncpy(name.data(), lsdj_project_get_name(copy), name.size());
 
-				REQUIRE_THAT( name.data(), Equals("MYSONG") );
+				REQUIRE_THAT( name.data(), Matchers::Equals("MYSONG") );
 				REQUIRE( lsdj_project_get_version(copy) == 16 );
 
 				auto bufferCopy = lsdj_project_get_song_const(project);

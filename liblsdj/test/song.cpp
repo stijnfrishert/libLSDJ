@@ -1,7 +1,7 @@
 #include <lsdj/song.h>
 
 #include <array>
-#include <catch2/catch.hpp>
+#include <catch2/catch_all.hpp>
 #include <cstring>
 
 #include <lsdj/chain.h>

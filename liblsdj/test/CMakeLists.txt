@@ -20,7 +20,7 @@ target_compile_definitions(test PRIVATE RESOURCES_FOLDER="${CMAKE_SOURCE_DIR}/re
 
 target_link_libraries(test
 	PRIVATE
-	Catch2::Catch2
+	Catch2::Catch2WithMain
 	liblsdj
 	)
 
