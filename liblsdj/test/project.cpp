@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
-#include <catch2/catch.hpp>
+#include <catch2/catch_all.hpp>
 #include <cstring>
 #include <lsdj/compression.h>
 
@@ -29,7 +29,7 @@ SCENARIO( "Project creation and querying", "[project]" )
 
 			THEN( "The name should be empty")
 			{
-				REQUIRE_THAT(name.data(), Equals(""));
+				REQUIRE_THAT(name.data(), Matchers::Equals(""));
 				REQUIRE(lsdj_project_get_name_length(project) == 0);
 			}
 		}
@@ -44,7 +44,7 @@ SCENARIO( "Project creation and querying", "[project]" )
                 name.fill('\0');
 				strncpy(name.data(), lsdj_project_get_name(project), name.size());
 
-				REQUIRE_THAT(name.data(), Equals("NAME"));
+				REQUIRE_THAT(name.data(), Matchers::Equals("NAME"));
 				REQUIRE(lsdj_project_get_name_length(project) == 4);
 			}
 		}
@@ -113,7 +113,7 @@ SCENARIO( "Project creation and querying", "[project]" )
                 name.fill('\0');
 				strncpy(name.data(), lsdj_project_get_name(project), name.size());
 
-				REQUIRE_THAT(name.data(), Equals("MYSONG"));
+				REQUIRE_THAT(name.data(), Matchers::Equals("MYSONG"));
 				REQUIRE(lsdj_project_get_version(copy) == 16);
 
 				auto bufferCopy = lsdj_project_get_song_const(project);
